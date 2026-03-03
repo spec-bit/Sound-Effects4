@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>DJ Pad</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      text-align: center;
+      background-color: #1a1a1a;
+      color: white;
+      padding: 20px;
+    }
+    h1 {
+      margin-bottom: 30px;
+      color: #ff69b4;
+    }
+    .pad {
+      display: grid;
+      grid-template-columns: repeat(3, 120px);
+      grid-gap: 15px;
+      justify-content: center;
+    }
+    button {
+      padding: 30px;
+      font-size: 18px;
+      border-radius: 15px;
+      border: none;
+      cursor: pointer;
+      color: white;
+      background: linear-gradient(45deg, #ff69b4, #ff1493);
+      transition: transform 0.1s;
+    }
+    button:hover {
+      transform: scale(1.1);
+    }
+    #stop {
+      margin-top: 30px;
+      background-color: red;
+    }
+  </style>
+</head>
+<body>
+  <h1>SOUND SYSTEM NG MGA POGI</h1>
+
+  <div class="pad">
+    <button onclick="playSound('Ben&Ben, SB19 - Kapangyarihan.mp3')">Sound 1</button>
+    <button onclick="playSound('Sound2.mp3.mp3')">Sound 2</button>
+    <button onclick="playSound('Sound3.mp3')">Sound 3</button>
+    <button onclick="playSound('Sound4.mp3')">Sound 4</button>
+    <button onclick="playSound('Sound5.mp3')">Sound 5</button>
+    <button onclick="playSound('Sound6.mp3')">Sound 6</button>
+    <button onclick="playSound('Sound7.mp3')">Sound 7</button>
+    <button onclick="playSound('Sound8.mp3')">Sound 8</button>
+    <button onclick="playSound('Sound9.mp3')">Sound 9</button>
+  </div>
+
+  <button id="stop" onclick="stopSound()">STOP</button>
+
+  <script>
+    let currentAudio;
+
+    function playSound(file) {
+      if (currentAudio) {
+        currentAudio.pause();
+        currentAudio.currentTime = 0;
+      }
+      currentAudio = new Audio(file);
+      currentAudio.play();
+    }
+
+    function stopSound() {
+      if (currentAudio) {
+        currentAudio.pause();
+        currentAudio.currentTime = 0;
+      }
+    }
+  </script>
+</body>
+</html>
